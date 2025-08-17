@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<robot name="test_assembly" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find test_assembly_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find test_assembly_description)/urdf/test_assembly.trans" />
+<xacro:include filename="$(find test_assembly_description)/urdf/test_assembly.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.08769073479403273 -0.07992205954032504 0.00406212910016562" rpy="0 0 0"/>
+    <mass value="1.7562593524265004"/>
+    <inertia ixx="0.003738" iyy="0.004466" izz="0.008184" ixy="-3e-06" iyz="-1e-06" ixz="-4e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://test_assembly_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://test_assembly_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Motorhalterung_v5_1">
+  <inertial>
+    <origin xyz="-0.006969111127349742 0.004916002042252652 -0.009700946643160928" rpy="0 0 0"/>
+    <mass value="0.039600361251497275"/>
+    <inertia ixx="9e-06" iyy="7e-06" izz="6e-06" ixy="0.0" iyz="2e-06" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.17 0.005 -0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://test_assembly_description/meshes/Motorhalterung_v5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.17 0.005 -0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://test_assembly_description/meshes/Motorhalterung_v5_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Rigid 1" type="fixed">
+  <origin xyz="0.17 -0.005 0.0" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Motorhalterung_v5_1"/>
+</joint>
+
+</robot>

@@ -1,0 +1,27 @@
+
+<robot name="test_assembly" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.08769073479403273 -0.07992205954032504 0.00406212910016562" rpy="0 0 0"/>
+    <mass value="1.7562593524265004"/>
+    <inertia ixx="0.003738" iyy="0.004466" izz="0.008184" ixy="-3e-06" iyz="-1e-06" ixz="-4e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://test_assembly_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://test_assembly_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+
+</robot>
